@@ -1,20 +1,27 @@
-// Инициализация Telegram API
+// Инициализация Telegram WebApp API
 const tg = window.Telegram.WebApp;
-tg.expand(); // Разворачиваем приложение на весь экран
 
-// Устанавливаем атрибут темы для CSS
+// Разворачиваем на максимум и сообщаем, что приложение готово
+tg.expand();
+tg.ready();
+
+// Применяем тему Telegram (темная/светлая)
 document.documentElement.setAttribute('data-theme', tg.colorScheme);
 
 let currentServiceId = null;
 let currentRate = 0;
 
+/**
+ * Открытие модального окна заказа
+ */
 function openOrderModal(id, name, rate) {
-    // Вибрация при открытии
+    // Вибрация средней мощности для подтверждения нажатия
     tg.HapticFeedback.impactOccurred('medium');
     
     currentServiceId = id;
     currentRate = rate;
     
+    // Сброс полей перед открытием
     document.getElementById('modalTitle').innerText = name;
     document.getElementById('orderQty').value = '';
     document.getElementById('orderLink').value = '';
@@ -22,40 +29,62 @@ function openOrderModal(id, name, rate) {
     
     const overlay = document.getElementById('modalOverlay');
     overlay.style.display = 'flex';
-    // Небольшая задержка для плавной анимации появления
-    setTimeout(() => overlay.classList.add('active'), 10);
+    
+    // Плавное выезжание снизу
+    setTimeout(() => {
+        overlay.classList.add('active');
+    }, 10);
 }
 
+/**
+ * Закрытие модального окна
+ */
 function closeModal() {
-    tg.HapticFeedback.notificationOccurred('warning');
+    tg.HapticFeedback.impactOccurred('light');
     const overlay = document.getElementById('modalOverlay');
     overlay.classList.remove('active');
-    setTimeout(() => overlay.style.display = 'none', 300);
+    
+    // Ждем окончания анимации CSS (0.4s) перед тем как скрыть блок совсем
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 400);
 }
 
+/**
+ * Динамический расчет цены при вводе количества
+ */
 function calculatePrice() {
-    const qty = parseInt(document.getElementById('orderQty').value) || 0;
+    const qtyInput = document.getElementById('orderQty').value;
+    const qty = parseInt(qtyInput) || 0;
+    
     const total = (currentRate / 1000) * qty;
+    
+    // Округляем до 2 знаков для красоты
     document.getElementById('totalPriceDisplay').innerText = `${total.toFixed(2)} $`;
     
+    // Легкая вибрация при изменении числа (эффект «щелчка»)
     if (qty > 0) {
         tg.HapticFeedback.selectionChanged();
     }
 }
 
+/**
+ * Отправка заказа в Python бот
+ */
 function submitOrder() {
     const link = document.getElementById('orderLink').value.trim();
     const qty = parseInt(document.getElementById('orderQty').value);
 
+    // Валидация
     if (!link || !qty || qty <= 0) {
         tg.HapticFeedback.notificationOccurred('error');
-        tg.showAlert("Пожалуйста, заполните ссылку и корректное количество.");
+        tg.showAlert("⚠️ Пожалуйста, укажите ссылку и количество.");
         return;
     }
 
+    // Финальная вибрация успеха
     tg.HapticFeedback.notificationOccurred('success');
 
-    // Формируем данные для отправки в бота
     const orderData = {
         action: "new_order",
         service_id: currentServiceId,
@@ -63,7 +92,9 @@ function submitOrder() {
         qty: qty
     };
 
-    // Отправляем данные боту (Python их поймает) и закрываем окно
+    // Передаем данные в Python (обработчик @bot.message_handler(content_types=['web_app_data']))
     tg.sendData(JSON.stringify(orderData));
+    
+    // Закрываем Mini App
     tg.close();
 }
