@@ -1,0 +1,154 @@
+:root {
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    --bg: #f3f4f6; /* Легкий серый фон для объема */
+    --card: #ffffff;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 440px; /* Идеально для телефона */
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Красивый градиентный заголовок */
+.header {
+    margin: 30px 0 40px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1.5px;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+/* Неоморфные карточки */
+.service-card {
+    background-color: var(--card);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+/* Анимация при наведении */
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.service-card:active {
+    transform: scale(0.97);
+}
+
+.service-info h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.service-info p {
+    margin: 0;
+    color: #6366f1; /* Indigo цвет цены */
+    font-weight: 800;
+    font-size: 16px;
+}
+
+/* Профессиональная кнопка */
+.btn-buy {
+    background-color: var(--text);
+    color: var(--bg);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-buy:active {
+    transform: scale(0.95);
+}
+
+/* Модальное окно как в Apple Music */
+.modal-content {
+    background: var(--bg) !important;
+    border-radius: 40px 40px 0 0 !important;
+    padding: 40px 24px 30px !important;
+    backdrop-filter: blur(10px);
+}
+
+.modal-drag-handle {
+    width: 40px; height: 5px;
+    background: var(--text-muted);
+    border-radius: 10px;
+    margin: -20px auto 30px;
+    opacity: 0.3;
+}
+
+.input-group input {
+    background-color: rgba(0,0,0,0.05) !important;
+    border: 2px solid transparent !important;
+}
+
+.total-price {
+    font-size: 48px !important;
+    color: var(--text) !important;
+    letter-spacing: -2px;
+}
+
+.btn-main {
+    background: var(--accent-gradient) !important;
+    height: 60px;
+    font-size: 18px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3) !important;
+}

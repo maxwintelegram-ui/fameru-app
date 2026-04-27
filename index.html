@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FameRu Premium</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <div class="header">
+            <p class="header-pre">SMM PANEL</p>
+            <h1>FameRu Premium</h1>
+            <p class="header-desc">Эксклюзивное продвижение ваших проектов</p>
+        </div>
+
+        <div class="container">
+            <div class="section-title">🔥 ТОП Услуги</div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="icon-circle shadow-indigo">
+                        <i class="fa-solid fa-users-crown" style="color: #6366f1;"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Подписчики Стандарт</h3>
+                        <p>1.50$ <span class="per-k">/ 1000 шт.</span></p>
+                    </div>
+                </div>
+                <button class="btn-buy" onclick="openOrderModal('72', 'Подписчики Стандарт', 1.50)">Заказать</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="icon-circle shadow-orange">
+                        <i class="fa-solid fa-bolt-lightning" style="color: #f59e0b;"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Быстрый старт (Fast)</h3>
+                        <p>2.10$ <span class="per-k">/ 1000 шт.</span></p>
+                    </div>
+                </div>
+                <button class="btn-buy" onclick="openOrderModal('118', 'Быстрый старт', 2.10)">Заказать</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="icon-circle shadow-purple">
+                        <i class="fa-solid fa-rocket-launch" style="color: #a855f7;"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Макс. скорость</h3>
+                        <p>3.50$ <span class="per-k">/ 1000 шт.</span></p>
+                    </div>
+                </div>
+                <button class="btn-buy" onclick="openOrderModal('119', 'Макс. скорость', 3.50)">Заказать</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="icon-circle shadow-blue">
+                        <i class="fa-solid fa-eye" style="color: #3b82f6;"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Просмотры (Эконом)</h3>
+                        <p>0.30$ <span class="per-k">/ 1000 шт.</span></p>
+                    </div>
+                </div>
+                <button class="btn-buy" onclick="openOrderModal('161', 'Просмотры', 0.30)">Заказать</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="drag-handle"></div>
+            <h2 id="modalTitle">Оформление</h2>
+            
+            <div class="input-group">
+                <label>Ссылка на объект</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="text" id="orderLink" placeholder="@username или https://...">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Количество единиц</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-arrow-up-9-1"></i>
+                    <input type="number" id="orderQty" placeholder="Мин. 100" oninput="calculatePrice()">
+                </div>
+            </div>
+
+            <div class="price-container">
+                <span class="price-label">ИТОГО К ОПЛАТЕ</span>
+                <div class="total-price" id="totalPriceDisplay">0.00 $</div>
+            </div>
+
+            <button class="btn-main" onclick="submitOrder()">ПОДТВЕРДИТЬ И ОПЛАТИТЬ</button>
+            <div class="close-modal" onclick="closeModal()">Вернуться назад</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
